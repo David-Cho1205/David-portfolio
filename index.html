@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>조한솔 | Portfolio</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0e1a;
+      --bg2: #111827;
+      --bg3: #1a2235;
+      --blue: #3b82f6;
+      --blue-light: #60a5fa;
+      --blue-glow: rgba(59, 130, 246, 0.25);
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: rgba(59, 130, 246, 0.2);
+      --radius: 14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(10, 14, 26, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-weight: 700; font-size: 1.1rem; color: var(--blue-light); letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--blue-light); }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 1.5rem; max-width: 960px; margin: 0 auto; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center; gap: 1.5rem;
+      padding-top: 5rem;
+    }
+    .hero-avatar {
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: var(--bg3);
+      border: 3px solid var(--blue);
+      box-shadow: 0 0 32px var(--blue-glow);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; color: var(--blue-light);
+      overflow: hidden;
+    }
+    .hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--blue-glow);
+      border: 1px solid var(--border);
+      color: var(--blue-light);
+      font-size: 0.8rem; padding: 0.3rem 0.9rem;
+      border-radius: 999px; letter-spacing: 0.08em;
+    }
+    #hero h1 {
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 30%, var(--blue-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--text-muted); max-width: 500px;
+    }
+    .hero-cta {
+      display: inline-block; margin-top: 0.5rem;
+      padding: 0.75rem 2rem;
+      background: var(--blue); color: #fff;
+      border-radius: 999px; text-decoration: none;
+      font-weight: 600; font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px var(--blue-glow);
+    }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--blue-glow); }
+
+    /* ── SECTION TITLES ── */
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700; margin-bottom: 0.5rem;
+    }
+    .section-title span { color: var(--blue-light); }
+    .section-divider {
+      width: 50px; height: 3px;
+      background: linear-gradient(90deg, var(--blue), transparent);
+      border-radius: 2px; margin-bottom: 2.5rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg2); max-width: 100%; padding: 6rem 1.5rem; }
+    .about-inner { max-width: 960px; margin: 0 auto; }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+      align-items: center;
+    }
+    .about-text p { color: var(--text-muted); margin-bottom: 1rem; font-size: 1.02rem; }
+    .about-text p strong { color: var(--text); }
+    .about-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+    }
+    .about-card h3 { color: var(--blue-light); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 0.05em; }
+    .info-row { display: flex; gap: 0.8rem; align-items: flex-start; margin-bottom: 0.75rem; }
+    .info-icon { color: var(--blue); font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+    .info-label { font-size: 0.88rem; color: var(--text-muted); }
+    .info-value { font-size: 0.88rem; color: var(--text); }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+    .skill-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.6rem;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px var(--blue-glow);
+      border-color: var(--blue);
+    }
+    .skill-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+    .skill-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .skill-desc { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--bg2); max-width: 100%; padding: 6rem 1.5rem; }
+    .projects-inner { max-width: 960px; margin: 0 auto; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      display: flex; flex-direction: column; gap: 0.8rem;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 40px var(--blue-glow);
+      border-color: var(--blue);
+    }
+    .project-num {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+      color: var(--blue); text-transform: uppercase;
+    }
+    .project-title { font-size: 1.05rem; font-weight: 700; }
+    .project-desc { font-size: 0.88rem; color: var(--text-muted); flex: 1; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      font-size: 0.75rem; padding: 0.2rem 0.7rem;
+      background: var(--blue-glow);
+      color: var(--blue-light);
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── CONTACT ── */
+    .contact-wrapper {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; gap: 2rem;
+    }
+    .contact-desc { color: var(--text-muted); max-width: 460px; }
+    .contact-links { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .contact-btn {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.75rem 1.6rem;
+      border-radius: 999px; text-decoration: none;
+      font-weight: 600; font-size: 0.9rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .contact-btn.primary {
+      background: var(--blue); color: #fff;
+      box-shadow: 0 4px 20px var(--blue-glow);
+    }
+    .contact-btn.secondary {
+      background: transparent; color: var(--blue-light);
+      border: 1px solid var(--blue);
+    }
+    .contact-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px var(--blue-glow); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 2rem;
+      color: var(--text-muted); font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── FADE-IN ANIMATION ── */
+    .fade-up {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 680px) {
+      nav { padding: 0.9rem 1.2rem; }
+      .nav-links { gap: 1rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 420px) {
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">조한솔</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-avatar fade-up">
+    <!-- 프로필 사진을 추가하려면 아래 img 태그의 src를 변경해요 -->
+    <!-- <img src="profile.jpg" alt="프로필 사진" /> -->
+    👨‍🔬
+  </div>
+  <div class="hero-badge fade-up">Researcher · LIMM Lab</div>
+  <h1 class="fade-up">조한솔</h1>
+  <p class="hero-sub fade-up">
+    혁신적인 물질 의학을 연구하는<br>경희대학교 정밀의료학과 대학원생
+  </p>
+  <a href="#contact" class="hero-cta fade-up">연락하기 →</a>
+</section>
+
+<!-- ABOUT -->
+<div id="about">
+  <div class="about-inner">
+    <div class="fade-up">
+      <h2 class="section-title">About <span>Me</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text fade-up">
+        <p>
+          안녕하세요, <strong>경희대학교 의과대학 정밀의료학과</strong> 석·박 통합과정에 재학 중인
+          대학원생 조한솔이에요.
+        </p>
+        <p>
+          현재 <strong>LIMM(Laboratory of Innovative and Interstellar Material Medicine)</strong>에서
+          연구원으로 활동하며 혁신적인 소재와 의학의 융합을 탐구하고 있어요.
+        </p>
+        <p>
+          유기화학 합성부터 세포 실험, 데이터 분석까지 다양한 연구 방법론을 통해
+          정밀의료 분야의 새로운 가능성을 만들어 나가고 있어요.
+        </p>
+      </div>
+      <div class="about-card fade-up">
+        <h3>📋 기본 정보</h3>
+        <div class="info-row">
+          <span class="info-icon">🎓</span>
+          <div>
+            <div class="info-label">소속</div>
+            <div class="info-value">경희대학교 의과대학 정밀의료학과</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🔬</span>
+          <div>
+            <div class="info-label">과정</div>
+            <div class="info-value">석·박 통합과정</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🏛️</span>
+          <div>
+            <div class="info-label">연구실</div>
+            <div class="info-value">LIMM Lab</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">📍</span>
+          <div>
+            <div class="info-label">위치</div>
+            <div class="info-value">서울, 대한민국</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="fade-up">
+    <h2 class="section-title">My <span>Skills</span></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card fade-up">
+      <div class="skill-icon">⚗️</div>
+      <div class="skill-name">유기화학 합성</div>
+      <div class="skill-desc">다양한 유기 화합물 합성 및 반응 설계</div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">실험 데이터 분석</div>
+      <div class="skill-desc">통계 기반 데이터 해석 및 시각화</div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🧫</div>
+      <div class="skill-name">Cell Culture</div>
+      <div class="skill-desc">세포 배양, 계대, 생존율 평가</div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🔭</div>
+      <div class="skill-name">기기 분석</div>
+      <div class="skill-desc">NMR, HPLC, 전자현미경 등 분석 기기 활용</div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🧪</div>
+      <div class="skill-name">나노소재 연구</div>
+      <div class="skill-desc">의료 적용 나노물질 설계 및 특성 평가</div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">💻</div>
+      <div class="skill-name">연구 데이터 관리</div>
+      <div class="skill-desc">Python, Excel 기반 실험 데이터 정리 및 분석</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<div id="projects">
+  <div class="projects-inner">
+    <div class="fade-up">
+      <h2 class="section-title">Research <span>Projects</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card fade-up">
+        <div class="project-num">Project 01</div>
+        <div class="project-title">혁신적 나노소재 기반 약물 전달 시스템</div>
+        <div class="project-desc">
+          생체 적합성 나노입자를 활용한 표적 약물 전달 시스템 개발 연구.
+          합성·기능화·세포 독성 평가를 포함한 전주기 연구를 진행하고 있어요.
+        </div>
+        <div class="project-tags">
+          <span class="tag">나노소재</span>
+          <span class="tag">Drug Delivery</span>
+          <span class="tag">유기합성</span>
+        </div>
+      </div>
+      <div class="project-card fade-up">
+        <div class="project-num">Project 02</div>
+        <div class="project-title">정밀의료를 위한 바이오마커 분석</div>
+        <div class="project-desc">
+          환자 맞춤형 치료를 위한 바이오마커 탐색 및 데이터 분석 파이프라인 구축.
+          다변량 통계 기법을 활용해 임상적 의미를 도출해요.
+        </div>
+        <div class="project-tags">
+          <span class="tag">Biomarker</span>
+          <span class="tag">데이터 분석</span>
+          <span class="tag">정밀의료</span>
+        </div>
+      </div>
+      <div class="project-card fade-up">
+        <div class="project-num">Project 03</div>
+        <div class="project-title">세포 독성 평가 및 생체 적합성 연구</div>
+        <div class="project-desc">
+          신규 합성 소재의 세포 수준 안전성 평가 연구.
+          다양한 세포주를 이용한 viability assay 및 apoptosis 분석을 수행해요.
+        </div>
+        <div class="project-tags">
+          <span class="tag">Cell Culture</span>
+          <span class="tag">Cytotoxicity</span>
+          <span class="tag">생체적합성</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrapper">
+    <div class="fade-up">
+      <h2 class="section-title" style="text-align:center;">Get In <span>Touch</span></h2>
+      <div class="section-divider" style="margin: 0.5rem auto 0;"></div>
+    </div>
+    <p class="contact-desc fade-up">
+      연구 협력, 질문, 혹은 단순한 인사도 환영해요.<br>
+      아래 채널로 언제든지 연락 주세요!
+    </p>
+    <div class="contact-links fade-up">
+      <a href="mailto:chohansol120@gmail.com" class="contact-btn primary">
+        ✉️ 이메일 보내기
+      </a>
+      <a href="https://www.linkedin.com/in/" target="_blank" rel="noopener" class="contact-btn secondary">
+        💼 LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 조한솔 · Designed with 💙</p>
+</footer>
+
+<script>
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
